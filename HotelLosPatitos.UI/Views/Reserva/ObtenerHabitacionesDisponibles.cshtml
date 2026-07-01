@@ -1,0 +1,77 @@
+@model IEnumerable<HotelLosPatitos.Abstracciones.Modelos.Habitacion.HabitacionDto>
+
+@{
+	ViewBag.Title = "Habitaciones Disponibles";
+}
+
+<h2>Habitaciones Disponibles</h2>
+
+@if (TempData["MensajeNoEncontrado"] != null)
+{
+	<div class="alert alert-warning">
+		@TempData["MensajeNoEncontrado"]
+	</div>
+}
+
+<div class="row">
+	<div class="col-md-4">
+		@using (Html.BeginForm("BuscarReservacion", "Reserva", FormMethod.Get))
+		{
+			<div class="input-group">
+				<input type="number" name="idReservacion" class="form-control" placeholder="Número de reservación" />
+				<span class="input-group-btn">
+					<button type="submit" class="btn btn-default">Buscar reserva</button>
+				</span>
+			</div>
+		}
+	</div>
+</div>
+
+<br />
+
+<div class="table-responsive">
+	<table class="table table-bordered table-striped">
+		<thead>
+			<tr>
+				<th>@Html.DisplayNameFor(model => model.NombreDeHabitacion)</th>
+				<th>@Html.DisplayNameFor(model => model.CantidadDeHuespedesPermitidos)</th>
+				<th>@Html.DisplayNameFor(model => model.CantidadDeCamas)</th>
+				<th>@Html.DisplayNameFor(model => model.CantidadDeBanos)</th>
+				<th>@Html.DisplayNameFor(model => model.Ubicacion)</th>
+				<th>@Html.DisplayNameFor(model => model.CostoDeReserva)</th>
+				<th>@Html.DisplayNameFor(model => model.TipoDeHabitacion)</th>
+				<th>Acciones</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr>
+					<td>@Html.DisplayFor(modelItem => item.NombreDeHabitacion)</td>
+					<td>@Html.DisplayFor(modelItem => item.CantidadDeHuespedesPermitidos)</td>
+					<td>@Html.DisplayFor(modelItem => item.CantidadDeCamas)</td>
+					<td>@Html.DisplayFor(modelItem => item.CantidadDeBanos)</td>
+					<td>@Html.DisplayFor(modelItem => item.Ubicacion)</td>
+					<td>@Html.DisplayFor(modelItem => item.CostoDeReserva)</td>
+					<td>
+						@if (item.TipoDeHabitacion == 1)
+						{
+							<label>Junior</label>
+						}
+						else if (item.TipoDeHabitacion == 2)
+						{
+							<label>Superior</label>
+						}
+						else
+						{
+							<label>Suite</label>
+						}
+					</td>
+					<td>
+						@Html.ActionLink("Reservar", "Reservar", new { idHabitacion = item.Id }, new { @class = "btn btn-primary" })
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>

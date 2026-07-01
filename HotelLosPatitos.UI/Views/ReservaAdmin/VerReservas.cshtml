@@ -1,0 +1,49 @@
+@model IEnumerable<HotelLosPatitos.Abstracciones.Modelos.Reservacion.ReservacionDto>
+
+@{
+	ViewBag.Title = "Reservas de la Habitación";
+}
+
+<h2>Reservas de la Habitación</h2>
+
+<p>
+	@Html.ActionLink("Volver al listado", "ObtenerTodasLasHabitaciones", "Habitacion", null, new { @class = "btn btn-default" })
+</p>
+
+<div class="table-responsive">
+	<table class="table table-bordered table-striped">
+		<thead>
+			<tr>
+				<th>@Html.DisplayNameFor(model => model.Id)</th>
+				<th>@Html.DisplayNameFor(model => model.NombreDeLaPersona)</th>
+				<th>@Html.DisplayNameFor(model => model.Telefono)</th>
+				<th>@Html.DisplayNameFor(model => model.Correo)</th>
+				<th>@Html.DisplayNameFor(model => model.Identificacion)</th>
+				<th>@Html.DisplayNameFor(model => model.MontoTotal)</th>
+				<th>@Html.DisplayNameFor(model => model.FechaNacimiento)</th>
+				<th>@Html.DisplayNameFor(model => model.FechaInicioReserva)</th>
+				<th>@Html.DisplayNameFor(model => model.FechaFinReserva)</th>
+				<th>@Html.DisplayNameFor(model => model.FechaDeRegistro)</th>
+				<th>Acciones</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr>
+					<td>@Html.DisplayFor(modelItem => item.Id)</td>
+				<td>@Html.DisplayFor(modelItem => item.NombreDeLaPersona)</td>
+					<td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+					<td>@Html.DisplayFor(modelItem => item.Correo)</td>
+					<td>@Html.DisplayFor(modelItem => item.Identificacion)</td>
+					<td>@Html.DisplayFor(modelItem => item.MontoTotal)</td>
+					<td>@Html.DisplayFor(modelItem => item.FechaNacimiento)</td>
+					<td>@Html.DisplayFor(modelItem => item.FechaInicioReserva)</td>
+					<td>@Html.DisplayFor(modelItem => item.FechaFinReserva)</td>
+					<td>@Html.DisplayFor(modelItem => item.FechaDeRegistro)</td>
+					<td>@Html.ActionLink("Editar", "EditarReservacion", new { id = item.Id })</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>

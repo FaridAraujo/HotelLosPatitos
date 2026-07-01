@@ -1,0 +1,13 @@
+@{
+    ViewBag.Title = "Inicio";
+}
+
+<div class="jumbotron">
+    <h1>Bienvenido a Hotel Los Patitos</h1>
+    <p class="lead">Sistema de gestión de habitaciones y reservaciones.</p>
+    <hr />
+    <p>
+        @Html.ActionLink("Ver habitaciones", "ObtenerTodasLasHabitaciones", "Habitacion", null, new { @class = "btn btn-primary btn-lg" })
+        @Html.ActionLink("Hacer una reserva", "ObtenerHabitacionesDisponibles", "Reserva", null, new { @class = "btn btn-default btn-lg" })
+    </p>
+</div>
